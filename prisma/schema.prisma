@@ -109,6 +109,7 @@ model User {
   drawPicksAuthored DrawPick[]      @relation("DrawPickAuthor")
   drawCards         DrawCard[]      @relation("DrawCardAuthor")
   drawIdeas         DrawIdea[]
+  pushDevices       PushDevice[]
 }
 
 /// Phòng = nhóm người hay đi trà chiều cùng nhau. App hiện chỉ dùng 1 phòng (không cho tạo thêm),
@@ -414,6 +415,24 @@ model Notification {
   bill Bill? @relation(fields: [billId], references: [id], onDelete: Cascade)
 
   @@index([userId, readAt])
+}
+
+/// Một máy (trình duyệt hoặc app đã thêm vào màn hình chính) đã bật thông báo đẩy. Gỡ app / huỷ quyền thì tự xoá.
+model PushDevice {
+  id           Int       @id @default(autoincrement())
+  userId       Int
+  endpoint     String    @db.Text
+  /// SHA-256 của endpoint — mỗi máy chỉ một dòng dù bật lại nhiều lần
+  endpointHash String    @unique @db.Char(64)
+  p256dh       String    @db.VarChar(255)
+  auth         String    @db.VarChar(255)
+  label        String    @db.VarChar(60)
+  createdAt    DateTime  @default(now())
+  lastSentAt   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 /// Key Gemini do admin nhập trong trang Cài đặt AI. Dùng lần lượt theo sortOrder;

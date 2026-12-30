@@ -7,6 +7,7 @@ import { useGetMe } from "@/client/auth/auth.api";
 import classes from "./AppLayout.module.css";
 import { BottomNav } from "./BottomNav";
 import { BrandMark } from "./BrandMark";
+import { PushSync } from "../push/PushSync";
 import { LiveSync } from "./LiveSync";
 import { Sidebar } from "./Sidebar";
 
@@ -52,6 +53,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className={classes.shell}>
       <LiveSync />
+      <PushSync />
       <Sidebar me={me.data} />
       <main className={classes.main} data-focus={focus || undefined}>
         <Container size={WIDE_PAGES.test(pathname) ? 1120 : 760} px="md">

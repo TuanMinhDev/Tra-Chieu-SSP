@@ -20,6 +20,9 @@ Chọn ảnh đơn Grab → AI đọc món → chọn ai uống gì → mỗi ng
 - **Mâu thuẫn**: "Chưa nhận được" → admin được báo; admin **xử lý** bất kỳ khoản nào: nhập số tiền thực nhận + lý do + ảnh.
 - **Admin sửa hoá đơn đã gửi** (chọn sai người / sai phần): tính lại tiền từng người, trừ số đã trả → còn nợ / hoàn lại, báo kèm lý do.
 - Mỗi khoản có **lịch sử** (ai báo, ảnh bill, ai duyệt, lý do). **Mobile-first**, cài ra màn hình chính như app (PWA).
+- **Báo ra màn hình điện thoại** kể cả khi đã tắt app (Web Push, không cần Firebase): **Tôi → Thông báo → Bật thông báo**.
+  Mọi thông báo trong app đều được đẩy ra. iPhone cần iOS 16.4+ và phải thêm app vào màn hình chính trước.
+  Khoá gửi app tự tạo và lưu trong DB (khoá riêng mã hoá theo `JWT_SECRET`; đổi mã này thì mọi người bật lại thông báo).
 
 ## Chạy lần đầu
 

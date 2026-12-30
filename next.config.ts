@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
     "*.ngrok.io",
     ...(process.env.NGROK_DOMAIN?.trim() ? [process.env.NGROK_DOMAIN.trim()] : []),
   ],
+  // Service worker thông báo đẩy: luôn hỏi bản mới, sửa sw.js là máy người dùng nhận ngay
+  headers: async () => [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, max-age=0" }] }],
   experimental: {
     optimizePackageImports: ["@mantine/core", "@mantine/hooks", "@tabler/icons-react"],
   },

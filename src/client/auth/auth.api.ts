@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, showError, type ApiResponse, type MutationCallbacks } from "../api";
+import { forgetThisDevice } from "../push/browser";
 import { GET_PEOPLE } from "../people/people.api";
 import type { ChangePasswordPayload, IMe, LoginPayload, RegisterPayload, UpdateAvatarPayload, UpdateMePayload } from "./auth.type";
 
@@ -61,7 +62,11 @@ export function useRegister(cb?: MutationCallbacks<IMe>) {
 export function useLogout(cb?: MutationCallbacks) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: authApis.logout,
+    // Máy này thôi nhận thông báo của tài khoản vừa đăng xuất (phải gọi khi còn phiên)
+    mutationFn: async () => {
+      await forgetThisDevice().catch(() => undefined);
+      return authApis.logout();
+    },
     onSuccess: () => {
       qc.clear();
       cb?.onSuccess?.();

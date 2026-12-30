@@ -3,6 +3,7 @@
 import { Badge, Button, Stack, Text } from "@mantine/core";
 import {
   IconAlertTriangle,
+  IconBell,
   IconCalendarMonth,
   IconChartBar,
   IconChevronRight,
@@ -64,6 +65,7 @@ export default function ProfilePage() {
           { href: "/stats", label: "Thống kê của tôi", icon: IconChartBar },
         ]
       : []),
+    { href: "/notifications", label: "Thông báo", icon: IconBell },
     { href: "/change-password", label: "Đổi mật khẩu", icon: IconKey },
   ];
 

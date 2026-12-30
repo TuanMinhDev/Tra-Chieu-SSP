@@ -21,5 +21,5 @@ export async function removeFromActiveGame(tx: Prisma.TransactionClient, room: {
     return;
   }
   await tx.drawGame.update({ where: { id: game.id }, data: { turnOrder: after.order } });
-  if (after.turnUserId !== before) await notify(tx, [after.turnUserId], null, `Tới lượt bạn bốc thăm ở ${room.name}`);
+  if (after.turnUserId !== before) await notify(tx, [after.turnUserId], null, `Tới lượt bạn bốc thăm ở ${room.name}`, "/draw");
 }

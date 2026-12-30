@@ -15,6 +15,6 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  // Bỏ qua API, file tĩnh, icon và manifest
-  matcher: ["/((?!api|_next/static|_next/image|favicon\\.ico|manifest\\.webmanifest|.*\\.(?:png|svg|jpg|ico)$).*)"],
+  // Bỏ qua API, file tĩnh, icon, manifest và service worker
+  matcher: ["/((?!api|_next/static|_next/image|favicon\\.ico|manifest\\.webmanifest|sw\\.js|.*\\.(?:png|svg|jpg|ico)$).*)"],
 };

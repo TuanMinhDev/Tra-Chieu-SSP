@@ -1,15 +1,21 @@
 import "server-only";
 import type { Prisma, PrismaClient } from "@prisma/client";
 import { prisma } from "../prisma";
+import { pushAfterCommit } from "./push/send";
 
 type Db = PrismaClient | Prisma.TransactionClient;
 
-/** Gửi thông báo trong app (gọi bên trong transaction của nghiệp vụ) */
-export async function notify(db: Db, userIds: number[], billId: number | null, message: string) {
+/**
+ * Gửi thông báo trong app (gọi bên trong transaction của nghiệp vụ), rồi đẩy ra màn hình các máy đã bật thông báo.
+ * url: trang mở khi bấm thông báo đẩy — mặc định là hoá đơn, không có hoá đơn thì trang Thông báo.
+ */
+export async function notify(db: Db, userIds: number[], billId: number | null, message: string, url?: string) {
   if (userIds.length === 0) return;
-  await db.notification.createMany({
+  const rows = await db.notification.createManyAndReturn({
     data: userIds.map((userId) => ({ userId, billId, message: message.slice(0, 255) })),
+    select: { id: true },
   });
+  pushAfterCommit(rows.map((r) => r.id), url);
 }
 
 /** Báo cho mọi admin đang hoạt động (người mới đăng ký, có mâu thuẫn cần xử lý…) */

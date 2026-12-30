@@ -28,7 +28,7 @@ async function assertMyTurn(tx: Prisma.TransactionClient, viewer: User, game: Aw
 
 /** Báo người tới lượt tiếp theo (không báo chính người vừa bấm) */
 async function notifyTurn(tx: Prisma.TransactionClient, room: DrawRoom, userId: number | null, exceptId: number) {
-  if (userId && userId !== exceptId) await notify(tx, [userId], null, `Tới lượt bạn bốc thăm ở ${room.name}`);
+  if (userId && userId !== exceptId) await notify(tx, [userId], null, `Tới lượt bạn bốc thăm ở ${room.name}`, "/draw");
 }
 
 /** Bắt đầu ván mới: trộn cả bộ bài, người bấm đi trước rồi tới mọi người theo thứ tự vào phòng */

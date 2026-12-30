@@ -488,6 +488,22 @@ Trang chủ › "Chờ người khác trả bạn": mỗi người còn khoản 
 | TC44.1 | Nhắc | Người nợ có thông báo; nhắc lại ngay → 409 `REMIND_TOO_SOON`; quá 12 giờ nhắc lại được |
 | TC44.2 | Không có gì để nhắc | Không ai nợ mình → 400 `NOTHING_TO_REMIND`; tự nhắc mình → 400 |
 
+### UC45 · Bật thông báo trên máy (`/notifications`)
+| Mã | Trường hợp | Kết quả đúng |
+|---|---|---|
+| TC45.1 | Bật, bật lại, tắt | Mỗi máy một dòng; tắt thì hết |
+| TC45.2 | Hai người dùng chung một trình duyệt | Người bật sau nhận; app tự đồng bộ thì không chuyển máy sang người khác |
+| TC45.3 | Chưa đăng nhập; địa chỉ không phải của Google / Apple / Mozilla / Microsoft; bỏ máy của người khác; gửi thử khi chưa bật | 401; 400; 404; 400 |
+
+### UC46 · Đẩy thông báo ra máy
+Mọi thông báo trong app (`notify`) được đẩy tới các máy người nhận đã bật, sau khi nghiệp vụ lưu xong.
+
+| Mã | Trường hợp | Kết quả đúng |
+|---|---|---|
+| TC46.1 | Gửi | Tới mọi máy của người nhận, không tới người khác; bấm vào mở đúng hoá đơn / bàn bốc thăm |
+| TC46.2 | Nghiệp vụ bị huỷ; máy đã gỡ app; lỗi tạm thời | Không gửi; tự bỏ máy; giữ máy |
+| TC46.3 | Tài khoản bị khoá | Không gửi |
+
 ### UC33 · Bảo mật chung
 | Mã | Trường hợp | Kết quả đúng |
 |---|---|---|

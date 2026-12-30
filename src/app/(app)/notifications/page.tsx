@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useGetNotifications, useMarkRead } from "@/client/notifications/notifications.api";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PushCard } from "@/components/push/PushCard";
 import { QueryState } from "@/components/QueryState";
 import { formatDateTime } from "@/lib/date";
 
@@ -28,6 +29,7 @@ export default function NotificationsPage() {
           )
         }
       />
+      <PushCard />
       <QueryState query={list}>
         {({ items }) =>
           items.length === 0 ? (

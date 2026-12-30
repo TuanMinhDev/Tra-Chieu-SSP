@@ -34,7 +34,7 @@ export async function remindDebtor(viewer: User, userId: number) {
   const now = new Date();
   await prisma.$transaction(async (tx) => {
     await tx.billShare.updateMany({ where: { id: { in: open.map((s) => s.id) } }, data: { remindedAt: now } });
-    await notify(tx, [userId], open.length === 1 ? open[0].bill.id : null, `${viewer.displayName} nhắc bạn trả ${formatVnd(total)} (${list}) — vào Trang chủ bấm Thanh toán là xong`);
+    await notify(tx, [userId], open.length === 1 ? open[0].bill.id : null, `${viewer.displayName} nhắc bạn trả ${formatVnd(total)} (${list}) — vào Trang chủ bấm Thanh toán là xong`, "/");
   });
   return { remindedAt: now.toISOString(), total };
 }
